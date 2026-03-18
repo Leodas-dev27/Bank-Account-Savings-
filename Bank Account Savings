@@ -1,0 +1,44 @@
+# Base class: BankAccount
+class BankAccount:
+
+    def __init__(self, account_holder, balance=0):
+        self.account_holder = account_holder
+        self.balance = balance
+
+    def deposit(self, amount):
+        self.balance += amount
+        print(f"Deposited {amount}. New balance: {self.balance}")
+
+    def withdraw(self, amount):
+        if amount <= self.balance:
+            self.balance -= amount
+            print(f"Withdrawn {amount}. New balance: {self.balance}")
+        else:
+            print("Insufficient balance!")
+
+    def display(self):
+        print(f"Account Holder: {self.account_holder}")
+        print(f"Balance: {self.balance}")
+
+
+# Subclass: SavingsAccount
+class SavingsAccount(BankAccount):
+
+    def __init__(self, account_holder, balance=0, interest_rate=0.05):
+        super().__init__(account_holder, balance)
+        self.interest_rate = interest_rate
+
+    def add_interest(self):
+        interest = self.balance * self.interest_rate
+        self.balance += interest
+        print(f"Interest added: {interest}. New balance: {self.balance}")
+
+
+# Main program
+account = SavingsAccount("Alice", 1000, 0.05)
+
+account.display()
+account.deposit(500)
+account.withdraw(200)
+account.add_interest()
+account.display()
